@@ -1,0 +1,22 @@
+<idea-plugin>
+    <id>dev.abelenkikh.ideavim.guttermarks</id>
+    <name>IdeaVim Gutter Marks</name>
+    <vendor email="russiameb@gmail.com">Alexander Belenkikh</vendor>
+
+    <description><![CDATA[
+      Shows local and special IdeaVim marks for the current file in the editor gutter.
+      All mark groups are enabled by default and can be disabled in Settings → Tools → IdeaVim Gutter Marks.
+    ]]></description>
+
+    <depends>com.intellij.modules.platform</depends>
+    <depends>IdeaVIM</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <postStartupActivity implementation="dev.abelenkikh.guttermarks.GutterMarksStartupActivity"/>
+        <applicationConfigurable
+            parentId="tools"
+            instance="dev.abelenkikh.guttermarks.GutterMarksConfigurable"
+            id="dev.abelenkikh.ideavim.guttermarks.settings"
+            displayName="IdeaVim Gutter Marks"/>
+    </extensions>
+</idea-plugin>
